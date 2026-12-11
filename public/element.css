@@ -1,0 +1,82 @@
+/* Styles for the taxonomy context validator. Kontent.ai app styles are loaded separately. */
+html, body {
+  margin: 0;
+  background: transparent;
+  font-family: "Inter", "Source Sans Pro", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #151515;
+}
+
+.tcv-root {
+  padding: 2px 0 8px;
+}
+
+.tcv-panel {
+  border: 1px solid #dfdfdf;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #fff;
+}
+
+.tcv-panel--warning {
+  border-color: #e8a33d;
+  background: #fff8ec;
+}
+
+.tcv-panel ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.tcv-status {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.tcv-status--valid { color: #1d7a3a; }
+.tcv-status--invalid { color: #c4281e; }
+.tcv-status--unknown { color: #6b6b6b; }
+
+.tcv-issues li { color: #c4281e; }
+.tcv-warnings li { color: #9a5b00; }
+
+.tcv-error {
+  margin: 0 0 8px;
+  color: #9a5b00;
+}
+
+.tcv-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+}
+
+.tcv-details dt { color: #6b6b6b; }
+.tcv-details dd { margin: 0; }
+
+.tcv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tcv-muted { color: #6b6b6b; }
+
+.tcv-button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 4px 14px;
+  border: 1px solid #b5b5b5;
+  border-radius: 999px;
+  background: #fff;
+  color: #151515;
+  cursor: pointer;
+}
+.tcv-button:hover:not(:disabled) { background: #f3f3f3; }
+.tcv-button:focus-visible { outline: 2px solid #5b4ff5; outline-offset: 2px; }
+.tcv-button:disabled { opacity: .5; cursor: default; }
