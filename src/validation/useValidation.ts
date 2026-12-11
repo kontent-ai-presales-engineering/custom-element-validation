@@ -6,7 +6,7 @@ import type { TaxonomyGroup } from "./taxonomy";
 
 export type ValidationState =
   | Readonly<{ status: "checking"; previous: CheckOutcome | null }>
-  | Readonly<{ status: "done"; outcome: CheckOutcome; checkedAt: Date }>
+  | Readonly<{ status: "done"; outcome: CheckOutcome }>
   | Readonly<{ status: "error"; message: string; previous: CheckOutcome | null }>;
 
 type Params = Readonly<{
@@ -51,7 +51,7 @@ export const useValidation = ({ config, environmentId, itemCodename, language }:
     try {
       const outcome = await runCheck(config, { client, itemCodename, language, loadTaxonomyGroup });
       if (runId === latestRun.current) {
-        setState({ status: "done", outcome, checkedAt: new Date() });
+        setState({ status: "done", outcome });
       }
     }
     catch (e) {
@@ -112,12 +112,7 @@ export const useValidation = ({ config, environmentId, itemCodename, language }:
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const refresh = useCallback(() => {
-    taxonomyCache.current.clear();
-    void check();
-  }, [check]);
-
-  return { state, refresh };
+  return state;
 };
 
 const previousOutcome = (state: ValidationState): CheckOutcome | null =>

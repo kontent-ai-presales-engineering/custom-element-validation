@@ -6,10 +6,9 @@ type Props = Readonly<{
   mode: "parent" | "child";
   state: ValidationState;
   isDisabled: boolean;
-  onRefresh: () => void;
 }>;
 
-export const ValidationView = ({ mode, state, isDisabled, onRefresh }: Props) => {
+export const ValidationView = ({ mode, state, isDisabled }: Props) => {
   const outcome = state.status === "done" ? state.outcome : state.previous;
 
   return (
@@ -38,21 +37,9 @@ export const ValidationView = ({ mode, state, isDisabled, onRefresh }: Props) =>
         </>
       )}
 
-      <div className="tcv-footer">
-        <span className="tcv-muted">
-          {state.status === "done" && `Checked at ${state.checkedAt.toLocaleTimeString()}`}
-          {state.status === "checking" && "Checking…"}
-          {isDisabled && " · Read-only, the result isn't saved."}
-        </span>
-        <button
-          type="button"
-          className="tcv-button"
-          onClick={onRefresh}
-          disabled={state.status === "checking"}
-        >
-          Check again
-        </button>
-      </div>
+      {isDisabled && (
+        <p className="tcv-footer tcv-muted">Read-only, the result isn't saved.</p>
+      )}
     </div>
   );
 };

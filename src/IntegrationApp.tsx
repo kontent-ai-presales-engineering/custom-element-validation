@@ -19,19 +19,20 @@ export const IntegrationApp = () => {
   const isDisabled = useIsDisabled();
   const [value, setValue] = useValue();
 
-  const { state, refresh } = useValidation({
+  const state = useValidation({
     config,
     environmentId,
     itemCodename: item.codename,
     language: variant.codename,
   });
 
-  // Store the outcome: a value when valid, empty (null) when not. A required element then blocks publishing.
+  // Store a value only when the combination is confirmed valid; store nothing (null) when it is invalid
+  // or can't be checked. A required element then blocks publishing until the check passes.
   useEffect(() => {
-    if (state.status !== "done" || isDisabled) {
+    if (state.status === "checking" || isDisabled) {
       return;
     }
-    const isValid = state.outcome.result.isValid && !state.outcome.hasSetupProblem;
+    const isValid = state.status === "done" && state.outcome.result.isValid && !state.outcome.hasSetupProblem;
     const desired = isValid ? VALID_VALUE : null;
     if (JSON.stringify(desired) !== JSON.stringify(value)) {
       setValue(desired);
@@ -43,7 +44,6 @@ export const IntegrationApp = () => {
       mode={config.mode}
       state={state}
       isDisabled={isDisabled}
-      onRefresh={refresh}
     />
   );
 };

@@ -41,9 +41,9 @@ The element supports two modes. Pick the one that fits your content model; you c
 ```
 
 1. The element observes the linked items element (`parent` mode) or the taxonomy element (`child` mode) with `CustomElement.observeElementChanges`. Observing works for every element type, reading values doesn't, so the element then loads the current values from the [Delivery Preview API](https://kontent.ai/learn/docs/apis/delivery-api).
-2. Because Kontent.ai autosaves first and the Preview API serves the new version shortly after, the element re-checks a few times (after about 1.5, 4 and 10 seconds). It also re-checks when the editor returns to the browser tab, on the *Check again* button, and optionally on a fixed interval.
+2. Because Kontent.ai autosaves first and the Preview API serves the new version shortly after, the element re-checks a few times (after about 1.5, 4 and 10 seconds). It also re-checks when the item is opened, when the editor returns to the browser tab, and optionally on a fixed interval (`pollIntervalSeconds`).
 3. `child` mode finds the parent items with the [List items that reference an item](https://kontent.ai/learn/docs/apis/delivery-api/content-items#list-items-that-reference-an-item) (`used-in`) endpoint.
-4. The result is stored as the element's value: `{"valid":true}` when valid, empty (`null`) when not. **Mark the element as required** to block publishing of invalid items. If it isn't required, the element only informs the editor.
+4. The element stores a value only when the combination is valid: `{"valid":true}`. When the combination is invalid, or can't be checked (for example a wrong parameter or a failed Preview API request), it stores nothing (`null`). No timestamp or other details are stored. **Mark the element as required** to block publishing of invalid items: Kontent.ai treats the empty value as a missing required value. If the element isn't required, it only informs the editor.
 
 ## Setup
 
@@ -152,7 +152,7 @@ If you need a guarantee for all content, add a server-side check, for example a 
 
 ### Other notes
 
-- **Preview delay.** Right after an edit the Preview API can briefly return the previous version. The element re-checks automatically; *Check again* forces a check.
+- **Preview delay.** Right after an edit the Preview API can briefly return the previous version. The element re-checks automatically; to force a check, switch to another tab and back, or reload the item.
 - **What counts as "used in".** The `used-in` endpoint includes items that link the item in a linked items element, insert it in rich text, or hyperlink it in rich text.
 - **Languages.** Checks run per language variant, using the variant open in the editor. Language fallbacks aren't applied to `used-in`.
 - **Components.** In `parent` mode, components in a rich text `linkedItemsElement` are checked too. The element can't be placed *inside* a component (the Custom Elements API gives a component the context of its parent item).

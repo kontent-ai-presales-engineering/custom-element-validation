@@ -56,27 +56,6 @@ html, body {
 .tcv-details dt { color: #6b6b6b; }
 .tcv-details dd { margin: 0; }
 
-.tcv-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-}
+.tcv-footer { margin: 12px 0 0; }
 
 .tcv-muted { color: #6b6b6b; }
-
-.tcv-button {
-  font: inherit;
-  font-weight: 600;
-  font-size: 13px;
-  padding: 4px 14px;
-  border: 1px solid #b5b5b5;
-  border-radius: 999px;
-  background: #fff;
-  color: #151515;
-  cursor: pointer;
-}
-.tcv-button:hover:not(:disabled) { background: #f3f3f3; }
-.tcv-button:focus-visible { outline: 2px solid #5b4ff5; outline-offset: 2px; }
-.tcv-button:disabled { opacity: .5; cursor: default; }
