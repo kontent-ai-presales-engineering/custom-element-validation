@@ -12,6 +12,10 @@ Typical scenario: a reusable content type (for example *Call to action*) has a t
 
 Kontent.ai can't limit a taxonomy element's terms per context, and a custom element can't read taxonomy or linked items values through the Custom Elements API. This element solves that by reading the latest content through the Delivery Preview API and showing the result to the editor. Optionally it blocks publishing of invalid combinations.
 
+![Demo of the element in Kontent.ai: a child item shows which values are allowed where it is used, and the parent item reports a linked item with a value that isn't allowed](docs/demo.gif)
+
+*Demo: content type X has a taxonomy with the values 1 to 5 and is linked from content type A, which allows only 1 and 2. Selecting 4 in the X item makes both the child mode element (in X) and the parent mode element (in A) report an invalid combination.*
+
 The element supports two modes. Pick the one that fits your content model; you can also use both.
 
 | | `parent` mode | `child` mode |
